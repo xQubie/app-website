@@ -1,0 +1,31 @@
+{
+  "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=60, must-revalidate"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/calculator",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/calculator.html",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
+  "functions": {
+    "api/calculator-prices.js": {
+      "includeFiles": "js/calculator/prices.js"
+    }
+  }
+}

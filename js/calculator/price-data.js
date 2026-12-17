@@ -5,8 +5,8 @@ window.PriceData = (() => {
   const storageKey = "svokna-web-calculator:prices:v1";
   const bundled = structuredClone(window.SV_PRICES);
   const bundledVersion = "9c32955491a480336888c5e3cec3ac115b962415ee8cbb1484f70a16bccc10f8";
-  const formulas = Object.freeze({engine:"6116d599b12df84a8ec16aeae273b461f122e2eccdcd52b531f401a1bd0ece38",ui:"653caec38d5f37ad549e14e361cb7abd1be683cb85b3ed482b76db95ac9bfb7c"});
-  const compatible = value => value?.engine === formulas.engine && value?.ui === formulas.ui;
+  const formulas = Object.freeze({mode:"server-v1"});
+  const compatible = value => value?.mode === 'server-v1';
   const finitePrice = value => Number.isFinite(value) && value >= 0 && value <= 1e8;
   function validText(value) {
     return typeof value === "string" && value.length > 0 && value.length <= 300;
@@ -39,10 +39,8 @@ window.PriceData = (() => {
     const tables = {colors:4, glassOut:4, glassIn:4, profile:6, handles:3, hinges:2, grilling:6};
     return Object.entries(tables).every(([name, width]) => {
       const rows = prices[name];
-      if (!Array.isArray(rows) || rows.length < bundled[name].length || rows.length > 2000) return false;
+      if (!Array.isArray(rows) || rows.length < 1 || rows.length > 2000) return false;
       if (new Set(rows.map(row => row?.[0])).size !== rows.length) return false;
-      if (!bundled[name].every(original => rows.some(row => row?.[0] === original[0]))) return false;
-      if (["colors","profile","hinges","grilling"].includes(name) && !bundled[name].every((original,index) => rows[index]?.[0] === original[0])) return false;
       return rows.every(row => Array.isArray(row) && row.length === width && validRow(name,row));
     }) && prices.colors[0][0] === "Без отделки"
       && [10,11,12,13,14,15].every(id => prices.handles.some(row => row[0] === id))

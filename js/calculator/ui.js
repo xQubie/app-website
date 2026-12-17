@@ -302,7 +302,7 @@
 		function gapAt(boundary) {
 			var left = state.sashes[boundary - 1], right = state.sashes[boundary];
 			if ((left && PAIR[left.type] && left.left) || (right && PAIR[right.type] && !right.left)) return 0;
-			return Math.max(2, ((r.debug.imp || [])[boundary] || state.type) * k);
+			return Math.max(2, (([0].concat(r.imps || []) || [])[boundary] || state.type) * k);
 		}
 		var xs = state.sashes.map(function (s, i) {
 			var left = i ? axes[i - 1] + gapAt(i) / 2 : f;
@@ -427,23 +427,8 @@
 		$('svc-gs').disabled = $('svc-gd').disabled = botOn() >= 2;
 		$('svc-rev').disabled = $('svc-ht').disabled = blank;
 		$('svc-handle').disabled = blank || !state.ht;
-		$('svc-one').textContent = fmt(r.one);
-		if ($('svc-bar-price')) $('svc-bar-price').textContent = Q > 1 ? fmt(r.total) : fmt(r.one);
-		$('svc-total').textContent = Q > 1 ? 'Итого за ' + Q + ' шт: ' + fmt(r.total) : '';
-		if (withMnt) {
-			var mt = montage(W, H, r.sqrNet), box = $('svc-mntres'), html = '';
-			$('svc-dem').disabled = !state.mnt;
-			if (mt.m) {
-				if (Q > 1) $('svc-total').textContent = 'Окна за ' + Q + ' шт: ' + fmt(r.total);
-				html += '<span>' + MNT_NAMES[state.mnt] + ': ' + fmt(mt.m * Q) + '</span>';
-				if (mt.d) html += '<span>' + DEM_NAMES[state.dem] + ': ' + fmt(mt.d * Q) + '</span>';
-				html += '<b>Итого с монтажом' + (Q > 1 ? ' за ' + Q + ' шт' : '') + ': ' + fmt(r.total + (mt.m + mt.d) * Q) + '</b>';
-				html += '<small>Монтаж — без доставки, подъёма на этаж и выезда за пределы города. Минимальная стоимость монтажа на заказ — 8 000 ₽.</small>';
-				if ($('svc-bar-price')) $('svc-bar-price').textContent = fmt(r.total + (mt.m + mt.d) * Q);
-			}
-			box.innerHTML = html; box.hidden = !html;
-		}
-		$('svc-info').textContent = 'Площадь ' + r.square.toLocaleString('ru-RU') + ' м² · ' + Math.round(r.one / r.square).toLocaleString('ru-RU') + ' ₽/м²';
+		if ($('svc-dem')) $('svc-dem').disabled = !state.mnt;
+		window.ServerPricing.preview();
 		// Sash dimensions do not restrict estimates in the mobile calculator.
 		$('svc-warn').replaceChildren();
 		$('svc-draw').style.display = ''; draw(r);
@@ -582,9 +567,9 @@
 	};
 	window.formatGetWindow = function () {
 		var o = window.svCalcOrder();
-		var result = C.calc(engineConfig(o), P), labor = montage(o.width, o.height, result.sqrNet);
-		return { config: o, one: result.one, goods: result.total, mount: labor.m * o.quant, demo: labor.d * o.quant,
-			svg: $('svc-draw').innerHTML, sashWidths: result.sashWidths.slice(), fortHeights: result.fortH.slice(), doorHeights: result.doorH.slice(), doorDown: result.doorDown, sqrNet: result.sqrNet, falseApplied: (o.fan.type ? result.fl.f : []).concat(result.fl.s).some(function (field) { return field.xs.length || field.ys.length; }), beadName: C.BEADS[o.bead], hingeTypeName: C.HINGE_TYPES[o.hingeType], netColorName: P.profile[o.netColor + 1][0], falseName: P.grilling[o.falseType][0], warnings: result.warnings, profileName: P.profile[o.profileColor][0], sealName: SEALS[o.sealColor][0], finish: P.colors[o.colorIn - 1][0] + ' / ' + P.colors[o.colorOut - 1][0] };
+		var result = C.calc(engineConfig(o), P);
+		return { config: o, one: 0, goods: 0, mount: 0, demo: 0,
+			svg: $('svc-draw').innerHTML, sashWidths: result.sashWidths.slice(), fortHeights: result.fortH.slice(), doorHeights: result.doorH.slice(), doorDown: result.doorDown, sqrNet: 0, falseApplied: (o.fan.type ? result.fl.f : []).concat(result.fl.s).some(function (field) { return field.xs.length || field.ys.length; }), beadName: C.BEADS[o.bead], hingeTypeName: C.HINGE_TYPES[o.hingeType], netColorName: P.profile[o.netColor + 1][0], falseName: P.grilling[o.falseType][0], warnings: result.warnings, profileName: P.profile[o.profileColor][0], sealName: SEALS[o.sealColor][0], finish: P.colors[o.colorIn - 1][0] + ' / ' + P.colors[o.colorOut - 1][0] };
 	};
 
 	window.formatUpdatePrices = function (prices, config) {

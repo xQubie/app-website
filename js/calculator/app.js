@@ -270,9 +270,9 @@ function priceStatus() {
   by("price-status").textContent = "Актуальность цен";
   by("price-banner").textContent = "Актуальность цен · " + state;
   by("price-time").textContent = priceFailed
-    ? gate.text + (checked ? " Последняя успешная проверка: " + checked + ". Используем сохранённый прайс." : " Используем встроенный прайс.")
-    : checked ? "Последняя успешная проверка " + checked + ". При отсутствии сети используется сохранённый прайс."
-    : "Пока используем встроенные цены. Для проверки нужен интернет.";
+    ? gate.text + (checked ? " Последняя успешная проверка: " + checked + ". Для нового расчёта нужен интернет." : " Для нового расчёта нужен интернет.")
+    : checked ? "Последняя успешная проверка " + checked + ". Стоимость каждого изделия подтверждается сервером сайта."
+    : "Новые цены рассчитываются на сайте. Для расчёта нужен интернет.";
   by("check-prices").disabled = priceBusy;
   by("refresh-prices").disabled = priceBusy;
 }
@@ -472,8 +472,12 @@ function endEdit() {
 }
 by("cancel-edit").addEventListener("click", () => { endEdit(); go("order"); });
 
-function snapshotItem() {
+async function snapshotItem() {
+  const requestedConfig = structuredClone(window.svCalcOrder());
+  const confirmed = await window.ServerPricing.quote(requestedConfig, {force:true});
+  if (window.ServerPricing.key(requestedConfig) !== window.ServerPricing.key(window.svCalcOrder())) throw Error("Параметры изменились во время расчёта. Повторите добавление.");
   const item = window.formatGetWindow();
+  Object.assign(item, {one:confirmed.price.one, goods:confirmed.price.windows, mount:confirmed.price.montage, demo:confirmed.price.demontage, serverPricedAt:confirmed.checkedAt, pricingMode:"server-v1"});
   const prices = PriceData.current;
   item.priceVersion = prices.version;
   item.priceCheckedAt = prices.checkedAt;
@@ -510,7 +514,11 @@ function snapshotItem() {
   return item;
 }
 
-by("add").addEventListener("click", () => {
+let serverAddBusy = false;
+by("add").addEventListener("click", async () => {
+  if (serverAddBusy) return; serverAddBusy = true;
+  try {
+  const addingTo = order;
   if (needsFinishSelection) { notice("После обновления прайса выберите отделку изделия заново."); return; }
   const invalid = form.querySelector("input:invalid, select:invalid, textarea:invalid");
   if (invalid) {
@@ -522,13 +530,15 @@ by("add").addEventListener("click", () => {
   }
   if (order.items.length >= 100 && editing === null) { notice("В заказе может быть до 100 изделий."); return; }
   if (!order.id && !order.items.length && !order.proposal.suffix.trim()) order.proposal = newProposal();
-  const item = snapshotItem();
+  const item = await snapshotItem();
+  if (order !== addingTo) throw Error("Заказ изменился во время расчёта. Повторите добавление.");
   const changed = editing !== null;
   if (changed) order.items[editing] = item;
   else order.items.push(item);
   endEdit(); updateCount();
   if (persist()) notice(changed ? "Изделие обновлено" : "Окно добавлено в заказ");
   if (changed) go("order");
+  } catch (error) { notice(error.message); } finally { serverAddBusy = false; }
 });
 function updateCount() {
   by("count").textContent = order.items.reduce((total,item) => total+item.config.quant,0);
@@ -590,7 +600,7 @@ function refreshOrderPriceNote() {
   const stale = order.items.some(item => item.priceVersion !== PriceData.current.version);
   by("order-price-note").textContent = stale ? "В заказе есть изделия по предыдущему прайсу. Пересчитайте, чтобы применить новые цены." : "Цены изделий сохранены вместе с заказом.";
   by("order-price-note").hidden = !order.items.length;
-  by("reprice").hidden = !stale;
+  by("reprice").hidden = !order.items.length;
 }
 
 function renderOrder() {
@@ -648,18 +658,21 @@ by("items").addEventListener("click", event => {
   }
 });
 
-by("reprice").addEventListener("click", () => {
-  const currentConfig = window.svCalcOrder();
+by("reprice").addEventListener("click", async () => {
+  if (serverAddBusy) return; serverAddBusy = true; form.inert = true;
+  const currentConfig = window.svCalcOrder(), targetOrder = order, originalItems = order.items;
   try {
-    const next = order.items.map(item => {
+    const next = [];
+    for (const item of order.items) {
       window.formatSetWindow(configForCurrentPrices(item));
-      const replacement = snapshotItem();
-      return replacement;
-    });
+      const replacement = await snapshotItem();
+      next.push(replacement);
+    }
+    if (order !== targetOrder || order.items !== originalItems) throw Error("Заказ изменился во время пересчёта.");
     order.items = next;
     persist(); renderOrder(); notice("Заказ пересчитан по текущему прайсу");
   } catch (error) { notice(error.message); }
-  finally { window.formatSetWindow(currentConfig); dimensions(); }
+  finally { window.formatSetWindow(currentConfig); dimensions(); serverAddBusy = false; form.inert = false; }
 });
 
 by("save").addEventListener("click", () => {

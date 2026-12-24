@@ -481,6 +481,15 @@ input[type=number] {
   border-top:1px solid var(--separator);
 }
 
+.svc__sashbox > label + .checkbox-field {
+  align-self:end;
+  min-height:44px;
+}
+
+.svc__sashbox > label + .checkbox-field label {
+  min-height:44px;
+}
+
 .svc__sashbox b {
   grid-column:1/-1;
   font-size:13px;

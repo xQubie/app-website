@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   // Keep this equal to calculator-sw.js; updated by the release hash helper.
-  const BUILD = "standalone-v2-e95d6aff53c1b970";
+  const BUILD = "standalone-v2-9cd948ad579a4b53";
   if (!window.isSecureContext || !("serviceWorker" in navigator)) return;
   const source = document.currentScript?.src;
   if (!source) return;

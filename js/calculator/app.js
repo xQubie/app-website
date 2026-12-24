@@ -817,3 +817,64 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) refr
 setInterval(refreshDraftProposal, 60000);
 send({kind:"ready"});
 
+
+
+// Keep the calculator's select as the source of available materials and prices.
+function setupWoodPicker() {
+  const select = by("svc-material"), toggle = by("wood-toggle"), list = by("wood-list");
+  function sync() {
+    toggle.textContent = select.selectedOptions[0]?.textContent || "Выберите породу";
+    toggle.disabled = select.disabled || !select.options.length;
+    if (list.open) list.close();
+  }
+  function position() {
+    if (!list.open) return;
+    const box = toggle.getBoundingClientRect();
+    const above = box.top - 20, below = innerHeight - box.bottom - 20;
+    const up = below < list.scrollHeight && above > below;
+    list.style.width = Math.min(innerWidth - 28, Math.max(336, box.width)) + "px";
+    list.style.maxHeight = Math.max(56, up ? above : below) + "px";
+    list.style.left = Math.max(14, Math.min(box.left, innerWidth - list.offsetWidth - 14)) + "px";
+    list.style.top = (up ? box.top - list.offsetHeight - 8 : box.bottom + 8) + "px";
+    list.style.transformOrigin = up ? "bottom left" : "top left";
+  }
+  toggle.addEventListener("click", () => {
+    list.replaceChildren(...Array.from(select.options, option => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = option.textContent;
+      button.disabled = option.disabled;
+      button.setAttribute("aria-pressed", String(option.selected));
+      button.autofocus = option.selected;
+      button.onclick = () => {
+        list.close();
+        if (option.selected) return;
+        select.value = option.value;
+        select.dispatchEvent(new Event("change", {bubbles:true}));
+      };
+      return button;
+    }));
+    toggle.setAttribute("aria-expanded", "true");
+    list.showModal();
+    position();
+    list.querySelector('[aria-pressed=true]')?.scrollIntoView({block:"nearest"});
+  });
+  list.addEventListener("keydown", event => {
+    const step = {ArrowUp:-1, ArrowDown:1}[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const choices = Array.from(list.querySelectorAll("button:enabled"));
+    choices[(choices.indexOf(document.activeElement) + step + choices.length) % choices.length]?.focus();
+  });
+  list.addEventListener("click", event => {
+    if (event.target !== list) return;
+    const r = list.getBoundingClientRect();
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) list.close();
+  });
+  list.addEventListener("close", () => toggle.setAttribute("aria-expanded", "false"));
+  window.addEventListener("resize", position);
+  new MutationObserver(sync).observe(select, {childList:true, attributeFilter:["disabled"]});
+  select.addEventListener("change", sync);
+  sync();
+}
+setupWoodPicker();

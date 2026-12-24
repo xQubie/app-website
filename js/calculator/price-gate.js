@@ -4,7 +4,21 @@
   const overlay = document.getElementById("price-gate");
   const alert = document.getElementById("price-alert");
   const reason = document.getElementById("price-alert-reason");
-  const brief = document.getElementById("price-alert-brief");
+  const dialog = document.getElementById("price-error");
+  const refresh = document.getElementById("refresh-prices");
+  alert.addEventListener("click", () => {
+    if (!state.reason || dialog.open) return;
+    dialog.showModal();
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const a = alert.getBoundingClientRect(), d = dialog.getBoundingClientRect();
+      const x = a.left + a.width / 2 - d.left - d.width / 2;
+      const y = a.top + a.height / 2 - d.top - d.height / 2;
+      dialog.animate([
+        {transform:"translate(" + x + "px," + y + "px) scale(.12)", opacity:0},
+        {transform:"none", opacity:1}
+      ], {duration:260, easing:"cubic-bezier(.2,.8,.2,1)"});
+    }
+  });
   const retry = document.getElementById("price-retry");
   const reasons = {
     network:"Нет соединения с сервером обновлений. Проверьте интернет и повторите попытку.",
@@ -13,11 +27,11 @@
     schema:"Формат данных сервера отличается. Для обновления цен может потребоваться новая версия приложения.",
     formula:"На сайте изменился модуль расчёта. Требуется обновление приложения."
   };
-  const briefReasons = {network:"Нет соединения с сервером",timeout:"Сервер не ответил вовремя",server:"Сервер обновлений недоступен",schema:"Данные сервера отличаются",formula:"Изменился расчёт. Обновите приложение"};
   let state = {phase:"checking",requestId:null,reason:null,text:""};
   let timer;
   function render() {
     const blocked = state.phase === "checking";
+    if (dialog.open && (blocked || !state.reason)) dialog.close();
     app.inert = blocked;
     app.toggleAttribute("inert", blocked);
     app.setAttribute("aria-busy", String(blocked));
@@ -25,7 +39,7 @@
     document.documentElement.dataset.priceState = state.phase;
     alert.hidden = !state.reason;
     reason.textContent = state.text;
-    brief.textContent = briefReasons[state.reason] || "";
+    refresh.hidden = Boolean(state.reason);
     retry.disabled = blocked;
     retry.textContent = blocked ? "Проверяем…" : "Повторить";
     window.dispatchEvent(new CustomEvent("pricegatechange", {detail:{...state}}));
@@ -43,7 +57,7 @@
   }
   function begin(message) {
     clearTimeout(timer);
-    for (const dialog of document.querySelectorAll("#settings[open],#dimension-picker[open]")) dialog.close();
+    for (const dialog of document.querySelectorAll("#settings[open],#wood-list[open],#dimension-picker[open]")) dialog.close();
     if (app.contains(document.activeElement)) document.activeElement.blur();
     state = {...state,phase:"checking",requestId:message.requestId};
     render();

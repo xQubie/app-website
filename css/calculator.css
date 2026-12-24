@@ -8,7 +8,7 @@
   --blueprint:rgba(235,245,255,.76);
   --drawing-grid:rgba(65,125,181,.12);
   --nav-height:72px;
-  --visual-height:clamp(190px,36vh,306px);
+  --visual-height:clamp(135px,36vh - 55px,251px);
 }
 
 :root[data-scheme=dark] {
@@ -313,20 +313,7 @@ h3 {
   stroke:none;
 }
 
-.visual-summary {
-  flex:none;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  padding:17px 21px 18px;
-  border-top:1px solid var(--soft-edge);
-  background:var(--glass);
-}
 
-.visual-metadata {
-  min-width:0;
-}
 
 .price-chip {
   display:block;
@@ -358,25 +345,8 @@ h3 {
   margin-top:2px;
 }
 
-.visual-price {
-  flex:none;
-  text-align:right;
-}
 
-.visual-price>span {
-  display:block;
-  font-size:11px;
-  color:var(--muted);
-}
 
-#svc-one {
-  display:block;
-  font-size:31px;
-  line-height:1.2;
-  font-weight:750;
-  letter-spacing:-1px;
-  white-space:nowrap;
-}
 
 .parameter-scroll {
   min-height:0;
@@ -1387,21 +1357,11 @@ dialog::backdrop {
   .visual-panel,.parameter-scroll {
     border-radius:23px;
   }
-  .visual-summary {
-    min-height:62px;
-    padding:8px 14px 10px;
-  }
   .price-chip,.calculation-info {
     font-size:10px;
   }
   .price-chip {
     min-height:44px;
-  }
-  .visual-price>span {
-    font-size:10px;
-  }
-  #svc-one {
-    font-size:26px;
   }
   .parameter-scroll {
     padding:20px 17px 22px;
@@ -1509,29 +1469,14 @@ dialog::backdrop {
   .grand strong {
     font-size:25px;
   }
-  .visual-summary {
-    padding-inline:12px;
-    gap:8px;
-  }
-  #svc-one {
-    font-size:23px;
-  }
 }
 
 @media(max-height:650px) and (max-width:760px) {
   :root {
-    --visual-height:180px;
-  }
-  .visual-summary {
-    min-height:52px;
-    padding-top:5px;
-    padding-bottom:6px;
+    --visual-height:128px;
   }
   .calculation-info {
     display:none;
-  }
-  #svc-one {
-    font-size:23px;
   }
   .calculator-header.appbar {
     padding-top:9px;
@@ -1543,16 +1488,7 @@ dialog::backdrop {
 
 @media(max-height:440px) and (max-width:599px) {
   :root {
-    --visual-height:108px;
-  }
-  .visual-summary {
-    min-height:42px;
-  }
-  .visual-price>span {
-    display:none;
-  }
-  #svc-one {
-    font-size:21px;
+    --visual-height:76px;
   }
   .app-shell {
     gap:7px;
@@ -1684,20 +1620,12 @@ dialog::backdrop {
 }
 
 :root[data-keyboard] .calculator-header .eyebrow,
-:root[data-keyboard] .visual-price>span,
 :root[data-keyboard] .calculation-info,
 :root[data-keyboard] .price-chip {
   display:none;
 }
 
-:root[data-keyboard] .visual-summary {
-  min-height:44px;
-  padding:4px 12px;
-}
 
-:root[data-keyboard] #svc-one {
-  font-size:23px;
-}
 
 :root[data-keyboard] .bottom-nav button {
   min-height:44px;
@@ -1719,7 +1647,7 @@ dialog::backdrop {
 
 @media(max-width:760px) {
   :root[data-keyboard] {
-    --visual-height:140px;
+    --visual-height:96px;
   }
   :root[data-keyboard] .calculator-header .brand-title {
     font-size:22px;
@@ -1831,9 +1759,8 @@ body.calculator-page,.price-gate{background:var(--base);font-family:var(--font);
 .entry,.archive-entry,.estimate,.proposal-settings,dialog,.empty {
   background:var(--base);box-shadow:var(--shadow);border:none;border-radius:22px;
 }
-.visual-summary{margin-top:6px;padding:6px 15px}
 .price-chip{color:var(--accent);font-size:12px}
-.visual-price>span,.calculation-info{font-size:12px}
+.calculation-info{font-size:12px}
 .parameter-scroll{border-radius:0;padding:14px 12px 22px;margin-inline:-12px}
 #main-content{padding-inline:14px;margin-inline:-14px}
 .page:not(#calc){padding:12px}
@@ -1881,7 +1808,6 @@ body button.primary:active,.calculator-header .icon-btn:active,.outline:active{b
   .calculator-header .brand{padding-left:0}
   .calculator-header .brand:before{display:none}
   .calculator-header .actions{gap:8px}
-  .visual-summary{padding:5px 10px}
   body label.outlined-field>.field-label{font-size:12px}
 }
 @media(min-width:760px){
@@ -1953,10 +1879,5 @@ body label.outlined-field>select {
   padding:2px 0;color:var(--muted);white-space:normal;
 }
 .calculator-header .price-chip::before{display:none}
-.visual-summary{
-  justify-content:center;flex-direction:column-reverse;gap:0;
-  background:none;border:0;box-shadow:none;min-height:0;margin:0;padding:6px 0;
-}
-.visual-price,.visual-metadata{text-align:center}
-.visual-metadata:has(.calculation-info:empty){display:none}
-.visual-metadata .calculation-info{color:var(--no)}
+.calculation-info:empty{display:none}
+.calculation-info{color:var(--no);text-align:center}

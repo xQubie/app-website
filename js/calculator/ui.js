@@ -389,7 +389,7 @@
 		setPressed($('svc-cfg'), state.cfg);
 		var warn = [];
 		if (!(W >= 400 && W <= 4200) || !(H >= 400 && H <= 4200)) {
-			$('svc-one').textContent = '—'; $('svc-total').textContent = ''; $('svc-info').textContent = ''; if ($('svc-bar-price')) $('svc-bar-price').textContent = '—';
+			$('svc-total').textContent = ''; $('svc-info').textContent = ''; if ($('svc-bar-price')) $('svc-bar-price').textContent = '—';
 			$('svc-warn').innerHTML = '<div class="svc__warn">Ширина и высота — от 400 до 4200 мм.</div>'; if (withMnt) $('svc-mntres').hidden = true;
 			$('svc-draw').innerHTML = ''; $('svc-draw').style.display = 'none'; lastR = null; return;
 		}
@@ -464,7 +464,7 @@
 		var fs = document.createElement('fieldset'); fs.id = 'svc-mnt';
 		fs.innerHTML = '<legend>Монтаж</legend><div class="svc__row"><label>Монтаж<select id="svc-mont"></select></label><label>Демонтаж<select id="svc-dem"></select></label></div>';
 		document.querySelector('.svc__form').appendChild(fs);
-		var mr = document.createElement('div'); mr.id = 'svc-mntres'; mr.className = 'svc__mnt';
+		var mr = document.createElement('div'); mr.hidden = true; mr.id = 'svc-mntres'; mr.className = 'svc__mnt';
 		$('svc-total').parentNode.insertBefore(mr, $('svc-total').nextSibling);
 	}
 

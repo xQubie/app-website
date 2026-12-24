@@ -90,7 +90,19 @@
 			return { type: s.type === 7 ? 1 : s.type, left: !!s.left, stulp: !!PAIR[s.type], h: s.h, net: !!s.net && netOk(s) };
 		}) });
 	}
-	function botOk(n) { var open = state.sashes.length && state.sashes.every(function (s) { return s.type > 0 && !isFort(s) && s.type !== 6; }); /* у створок с форточкой и портальной — нет */ var S = state.sashes, pair = S.length === 2 && ((PAIR[S[0].type] && S[0].left && !S[1].left) || (PAIR[S[1].type] && !S[1].left && S[0].left)); return !n || (state.type === 78 && open && (S.length === 1 || pair)); } // пороги — только без вертикального импоста: одна створка или две со штульпом
+	function botOk(n) {
+        var S = state.sashes, euro = state.type === 78;
+        var open = S.length && S.every(function(s){return s.type > 0 && !isFort(s) && s.type !== 6;});
+        var pair = S.length === 2 && S[0].left && !S[1].left && (PAIR[S[0].type] || PAIR[S[1].type]);
+        var tilt = S.some(function(s){return s.type === 3;});
+        var row = (euro?1:0) | (open?2:0) | (S.length===1?4:0) | (pair?8:0) | (tilt?16:0);
+        var masks = P.bottomMasks;
+        if (Array.isArray(masks) && masks.length === 64 && Number.isInteger(masks[row]))
+            return !!(masks[row] & (1 << n));
+        // Offline first run: svokna.com/calc/ui.js v258, without aluminium cladding.
+        var threshold = open && (S.length === 1 || pair);
+        return !n || (euro ? threshold : n === 1 || (n === 2 && threshold && !tilt));
+    }
 	function netOk(s) { return s.type >= 1 && s.type <= 5; }
 	function fanNetOn() { return !!state.fanNet && (state.fanType === 2 || state.fanType === 4); }
 	function anyNet() { return fanNetOn() || state.sashes.some(function (s) { return s.net && netOk(s); }); }
@@ -379,7 +391,7 @@
 	}
 
 	// заказ для серверного пересчёта (/calc/api.php) и будущей корзины
-	window.svCalcOrder = function () { return { type: state.type, material: state.material, bead: state.type === 78 ? state.bead : 0, hingeType: state.hg, hingeColor: state.hgc, hingeColorAuto: !state.hgcSet, width: +$('svc-w').value, height: +$('svc-h').value, sashes: state.sashes.map(function (s) { var r = hasH(s) ? { type: s.type, left: !!s.left, h: s.h } : { type: s.type, left: !!s.left }; if (s.net && netOk(s)) r.net = true; return r; }), doorUp: state.du, doorDown: state.dd, fan: { type: state.fanType, height: state.fanH }, colorIn: state.cin, colorOut: state.cout, glass: state.glass, glassOut: state.gout, glassIn: state.gin, handleColor: state.handle, handleType: state.ht, profileColor: state.prof, sealColor: state.seal, sillGroove: state.gs, dripGroove: state.gd, noDrip: botOn() === 1, lowSill: botOn() >= 2, brassSill: botOn() === 3, aluSill: botOn() === 4, profileFP: fpOn(), fanNet: fanNetOn(), netColor: ncOn(), netColorAuto: state.nc == null, falseHor: state.flh || 1, falseVert: state.flw || 1, falseFanHor: state.ffh || 1, falseFanVert: state.ffw || 1, falseType: ftOn(), reverseBead: !!state.rev, sashWidths: state.sw && lastR ? lastR.sashWidths.slice() : undefined, quant: Math.max(1, +$('svc-q').value || 1), mnt: state.mnt || 0, dem: state.dem || 0 }; };
+	window.svCalcOrder = function () { return { type: state.type, material: state.material, bead: state.type === 78 ? state.bead : 0, hingeType: state.hg, hingeColor: state.hgc, hingeColorAuto: !state.hgcSet, width: +$('svc-w').value, height: +$('svc-h').value, sashes: state.sashes.map(function (s) { var r = hasH(s) ? { type: s.type, left: !!s.left, h: s.h } : { type: s.type, left: !!s.left }; if (s.net && netOk(s)) r.net = true; return r; }), doorUp: state.du, doorDown: state.dd, fan: { type: state.fanType, height: state.fanH }, colorIn: state.cin, colorOut: state.cout, glass: state.glass, glassOut: state.gout, glassIn: state.gin, handleColor: state.handle, handleType: state.ht, profileColor: state.prof, sealColor: state.seal, sillGroove: state.gs && !state.sashes.some(function(s){return s.type === 6;}), dripGroove: state.gd, noDrip: botOn() === 1, lowSill: botOn() >= 2, brassSill: botOn() === 3, aluSill: botOn() === 4, profileFP: fpOn(), fanNet: fanNetOn(), netColor: ncOn(), netColorAuto: state.nc == null, falseHor: state.flh || 1, falseVert: state.flw || 1, falseFanHor: state.ffh || 1, falseFanVert: state.ffw || 1, falseType: ftOn(), reverseBead: !!state.rev, sashWidths: state.sw && lastR ? lastR.sashWidths.slice() : undefined, quant: Math.max(1, +$('svc-q').value || 1), mnt: state.mnt || 0, dem: state.dem || 0 }; };
 	function update() {
 		var W = +$('svc-w').value, H = +$('svc-h').value, Q = Math.max(1, +$('svc-q').value || 1);
 		var okSize = W >= 400 && W <= 4200 && H >= 400 && H <= 4200;
@@ -425,10 +437,16 @@
 		var blank = !state.sashes.some(function (s) { return Number(s.type) > 0; }) && r.fan.type !== 2 && r.fan.type !== 4;
 		$('svc-seal').disabled = blank;
 		$('svc-prof').disabled = blank && !fpOn();
-		$('svc-botbox').hidden = state.type !== 78;
+		var bottom = $('svc-bot'), euroBottom = state.type === 78;
+        bottom.options[0].text = euroBottom ? 'С водоотводным профилем' : 'С капельником';
+        bottom.options[1].text = euroBottom ? 'Без водоотводного профиля' : 'Без капельника';
+        bottom.options[3].hidden = bottom.options[4].hidden = !euroBottom;
 		[1,2,3,4].forEach(function (n) { $('svc-bot').options[n].disabled = !botOk(n); });
 		$('svc-bot').value = botOn();
-		$('svc-gs').disabled = $('svc-gd').disabled = botOn() >= 2;
+		var portalBottom = state.sashes.some(function(s){return s.type === 6;});
+        $('svc-gd').disabled = botOn() >= 2;
+        $('svc-gs').disabled = portalBottom || botOn() >= 2;
+        $('svc-gs').checked = state.gs && !portalBottom;
 		$('svc-rev').disabled = $('svc-ht').disabled = blank;
 		$('svc-handle').disabled = blank || !state.ht;
 		if ($('svc-dem')) $('svc-dem').disabled = !state.mnt;

@@ -506,7 +506,7 @@ async function snapshotItem() {
     ...(falseSelected ? [["Фальшпереплёт",item.falseName + "; основное поле: " + config.falseHor + " × " + config.falseVert + (config.fan.type ? "; фрамуга: " + config.falseFanHor + " × " + config.falseFanVert : "") + (item.falseApplied ? "" : " (нет допустимых делений)")]] : []),
     ["FP-профиль",config.profileFP ? "Есть" : "Нет"],
     ...(config.sashes.some(sash => sash.type > 7) ? [["Заполнение двери", "Верх: " + window.SvCalc.DOOR_UPS[config.doorUp] + "; низ: " + window.SvCalc.DOOR_DOWNS[item.doorDown]]] : []),
-    ...(Number(config.type) === 78 ? [["Низ коробки",config.aluSill ? "Алюминиевый порог" : config.brassSill ? "Латунный порог" : config.lowSill ? "Низкий порог" : config.noDrip ? "Без водоотводного профиля" : "С водоотводным профилем"]] : []),
+    ...(Number(config.type) === 78 ? [["Низ коробки",config.aluSill ? "Алюминиевый порог" : config.brassSill ? "Латунный порог" : config.lowSill ? "Низкий порог" : config.noDrip ? "Без водоотводного профиля" : "С водоотводным профилем"]] : [["Низ коробки",config.lowSill ? "Низкий порог" : config.noDrip ? "Без капельника" : "С капельником"]]),
     ["Пазы",config.lowSill ? "Не применяются при пороге" : "Под подоконник: " + (config.sillGroove ? "есть" : "нет") + "; под слив: " + (config.dripGroove ? "есть" : "нет")],
     ...(Number(config.type) === 78 || opens ? [["Штапик",(Number(config.type) === 78 ? item.beadName + ", " : "") + (config.reverseBead && opens ? "Снаружи (обратная обгонка)" : "Внутри")]] : []),
     ...(config.sashes.length > 1 ? [["Ширины створок",item.sashWidths.map((value,index) => (index+1) + ": " + value + " мм").join("; ") + " (по просвету)"]] : [])

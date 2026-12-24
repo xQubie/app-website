@@ -2,7 +2,7 @@
 
 // Keep BUILD equal to offline-shell.js. The release helper hashes the full shell.
 // Only this independent calculator's public files enter Cache Storage.
-const BUILD = "standalone-v2-fd57b006c1b2de61";
+const BUILD = "standalone-v2-80399ea40542e36d";
 const BASE = new URL("./", self.location.href);
 const CACHE_PREFIX = "svokna-calculator-standalone-public-shell:" + encodeURIComponent(BASE.pathname) + ":";
 const CACHE_NAME = CACHE_PREFIX + BUILD;

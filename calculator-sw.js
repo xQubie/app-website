@@ -2,7 +2,7 @@
 
 // Keep BUILD equal to offline-shell.js. The release helper hashes the full shell.
 // Only this independent calculator's public files enter Cache Storage.
-const BUILD = "standalone-v2-d922ce74f9ab64c7";
+const BUILD = "standalone-v2-eb7617da3f060d7d";
 const BASE = new URL("./", self.location.href);
 const CACHE_PREFIX = "svokna-calculator-standalone-public-shell:" + encodeURIComponent(BASE.pathname) + ":";
 const CACHE_NAME = CACHE_PREFIX + BUILD;
@@ -17,8 +17,8 @@ const ASSETS = [
   "js/calculator/export-png.js?v=4", "js/calculator/price-gate.js?v=green2",
   "js/calculator/browser-adapter.js?v=5", "js/calculator/storage-transfer.js",
   "js/calculator/transfer-receiver.js", "js/calculator/bootstrap.js", "js/calculator/app.js?v=green4",
-  "js/calculator/offline-shell.js?v=green7", "img/bg_windows.jpg", "img/calculator-d922ce74f9ab-256.png",
-  "img/calculator-d922ce74f9ab-180.png", "img/calculator-d922ce74f9ab-192.png", "img/calculator-d922ce74f9ab-512.png", "manifest.webmanifest?v=icon-d922ce74f9ab"
+  "js/calculator/offline-shell.js?v=green8", "img/bg_windows.jpg", "img/calculator-eb7617da3f06-256.png",
+  "img/calculator-eb7617da3f06-180.png", "img/calculator-eb7617da3f06-192.png", "img/calculator-eb7617da3f06-512.png", "manifest.webmanifest?v=icon-eb7617da3f06"
 ].map(path => new URL(path, BASE).href);
 const PUBLIC_URLS = new Set(ASSETS);
 const CALCULATOR_PATHS = new Set(["./", "index", "index.html", "calculator", "calculator.html", "calculator/"]

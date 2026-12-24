@@ -246,24 +246,28 @@
 			if (fpOn() && width > 0 && height > 0) { var profile = P.profile[state.prof], color = /^#[a-f0-9]{6}$/i.test(profile[4]) ? profile[4] : '#a9adae'; result += '<path data-role="fp-profile" d="M' + x + ' ' + (y + height) + 'h' + width + '" stroke="' + color + '" stroke-width="1.4"/>'; }
 			return result + '</g>';
 		}
-		function glass(x, y, width, height, bb, filling) {
+		function glass(x, y, width, height, bb, filling, withNet) {
 			bb *= state.type === 78 ? [1,1.25,1.5][state.bead] : 1;
 			var result = '<g data-role="bead" data-bead-index="' + state.bead + '">' + R(x, y, width, height, WOOD), px = x + bb, py = y + bb, pw = Math.max(0, width - 2 * bb), ph = Math.max(0, height - 2 * bb);
 			if (filling && typeof filling === 'object') {
 				var bar = Math.min(78 * k, ph / 3), split = Math.max(py + bar / 2, Math.min(filling.y, py + ph - bar / 2));
 				result += panel(px, py, pw, split - py - bar / 2, filling.top) + R(px, split - bar / 2, pw, bar, WOOD) + panel(px, split + bar / 2, pw, py + ph - split - bar / 2, filling.bottom);
-			} else result += panel(px, py, pw, ph, Number(filling) || 0);
+			} else {
+				result += panel(px, py, pw, ph, Number(filling) || 0);
+				// Draw inside the actual glazing, before hardware and dividers.
+				if (withNet && !filling) result += mesh(px + 1, py + 1, pw - 2, ph - 2);
+			}
 			return result + '</g>';
 		}
-		function pane(x, y, cw, ch, type, left, filling) {
+		function pane(x, y, cw, ch, type, left, filling, withNet) {
 			var passive = !!PAIR[type], portal = type === 6, entrance = type > 9; if (passive || type > 7 || portal) type = 1;
 			var s2 = '', b = Math.max(4, Math.min(58 * k * (entrance ? 1.5 : 1), cw / 4, ch / 4)), bb = Math.max(1.5, b * 0.28), gx, gy, gw, gh;
 			if (type) { // створка — коробка из бруса, внутри стекло со штапиком
 				s2 += R(x, y, cw, ch, WOOD);
-				s2 += glass(x + b, y + b, cw - 2 * b, ch - 2 * b, bb, filling);
+				s2 += glass(x + b, y + b, cw - 2 * b, ch - 2 * b, bb, filling, withNet);
 				gx = x + b + bb; gy = y + b + bb; gw = cw - 2 * (b + bb); gh = ch - 2 * (b + bb);
 			} else {
-				s2 += glass(x, y, cw, ch, bb, filling);
+				s2 += glass(x, y, cw, ch, bb, filling, withNet);
 				gx = x + bb; gy = y + bb; gw = cw - 2 * bb; gh = ch - 2 * bb;
 			}
 			var Ls = 'stroke="#5F6F70" stroke-width="0.7" fill="none"';
@@ -316,15 +320,15 @@
 		var gapH = Math.max(3, 80 * k), halfH = Math.max(0, (gapH - 10 * k) / 2); // горизонтальный импост под фрамугой шире — место для петель
 		var ovH = function (open, nb) { return !open ? 0 : Math.min(OV, nb ? halfH : gapH - 10 * k); };
 		var ov = function (open, nb) { return !open ? 0 : nb === undefined ? OV : Math.min(OV, nb ? half : one); };
-		var P2 = function (x0, y0, w0, h0, tp, lf, l, t, rr, bb, filling) { return pane(x0 - l, y0 - t, w0 + l + rr, h0 + t + bb, tp, lf, filling); };
+		var P2 = function (x0, y0, w0, h0, tp, lf, l, t, rr, bb, filling, withNet) { return pane(x0 - l, y0 - t, w0 + l + rr, h0 + t + bb, tp, lf, filling, withNet); };
 		var mainOpen = state.sashes.some(function (s) { return s.type; }), fanOpen = fan === 2 || fan === 4, last = state.sashes.length - 1;
 		if (fan) {
 			var yc = r.fan.yc * k, fh = Math.max(yc - f - gapH / 2, 4);
 			var fanPanels = [], panelStart = glassPanels.length;
-			if (fan <= 2) { svg += P2(f, f, inner, fh, fan === 2 ? 3 : 0, true, ov(fanOpen), ov(fanOpen), ov(fanOpen), ovH(fanOpen, mainOpen)); fanPanels[0] = glassPanels.slice(panelStart); }
-			else xs.forEach(function (p, i) { var start = glassPanels.length; svg += P2(p[0], f, p[1], fh, fan === 4 ? 3 : 0, true, i ? ov(fanOpen, fanOpen) : ov(fanOpen), ov(fanOpen), i < last ? ov(fanOpen, fanOpen) : ov(fanOpen), ovH(fanOpen, !!state.sashes[i].type)); fanPanels[i] = glassPanels.slice(start); });
-			if (fan <= 2) { svg += falseBars(f + 2, f + 2, inner - 4, fh - 4, r.fl.f[0], fanPanels[0]); if (fanNetOn()) svg += mesh(f + 2, f + 2, inner - 4, fh - 4); }
-			else xs.forEach(function (p,i) { svg += falseBars(p[0] + 2, f + 2, p[1] - 4, fh - 4, r.fl.f[i], fanPanels[i]); if (fanNetOn()) svg += mesh(p[0] + 2, f + 2, p[1] - 4, fh - 4); });
+			if (fan <= 2) { svg += P2(f, f, inner, fh, fan === 2 ? 3 : 0, true, ov(fanOpen), ov(fanOpen), ov(fanOpen), ovH(fanOpen, mainOpen), undefined, fanNetOn()); fanPanels[0] = glassPanels.slice(panelStart); }
+			else xs.forEach(function (p, i) { var start = glassPanels.length; svg += P2(p[0], f, p[1], fh, fan === 4 ? 3 : 0, true, i ? ov(fanOpen, fanOpen) : ov(fanOpen), ov(fanOpen), i < last ? ov(fanOpen, fanOpen) : ov(fanOpen), ovH(fanOpen, !!state.sashes[i].type), undefined, fanNetOn()); fanPanels[i] = glassPanels.slice(start); });
+			if (fan <= 2) { svg += falseBars(f + 2, f + 2, inner - 4, fh - 4, r.fl.f[0], fanPanels[0]); }
+			else xs.forEach(function (p,i) { svg += falseBars(p[0] + 2, f + 2, p[1] - 4, fh - 4, r.fl.f[i], fanPanels[i]); });
 			yTop = yc + gapH / 2;
 		}
 		var ch = h - f - yTop;
@@ -341,14 +345,13 @@
 			if (isFort(s)) {
 				var axisY = (state.type + r.fan.height + r.fan.imp + r.fortH[i] + impFort / 2) * k;
 				var splitGap = Math.min(impFort * k, ch / 3), topHeight = Math.max(0, axisY - splitGap / 2 - yTop), lowerY = axisY + splitGap / 2;
-				svg += '<g data-role="fort">' + P2(xs[i][0], yTop, xs[i][1], topHeight, 1, s.left, leftOverlap, fan ? ovH(o, fanOpen) : ov(o), rightOverlap, 0) + '</g>';
+				svg += '<g data-role="fort">' + P2(xs[i][0], yTop, xs[i][1], topHeight, 1, s.left, leftOverlap, fan ? ovH(o, fanOpen) : ov(o), rightOverlap, 0, undefined, s.net && netOk(s)) + '</g>';
 				svg += P2(xs[i][0], lowerY, xs[i][1], Math.max(0, h - f - lowerY), s.type === 4 ? 1 : 0, s.left, s.type === 4 ? leftOverlap : 0, 0, s.type === 4 ? rightOverlap : 0, s.type === 4 ? ov(o) : 0);
 			} else {
 				var filling = s.type > 7 ? {top:state.du, bottom:r.doorDown, y:(state.type + r.fan.height + r.fan.imp + r.doorH[i] + impFort / 2) * k} : undefined;
-				svg += P2(xs[i][0], yTop, xs[i][1], ch, s.type, s.left, leftOverlap, fan ? ovH(o, fanOpen) : ov(o), rightOverlap, ov(o), filling);
+				svg += P2(xs[i][0], yTop, xs[i][1], ch, s.type, s.left, leftOverlap, fan ? ovH(o, fanOpen) : ov(o), rightOverlap, ov(o), filling, s.net && netOk(s));
 			}
 			svg += falseBars(xs[i][0] + 2, yTop + 2, xs[i][1] - 4, ch - 4, r.fl.s[i], glassPanels.slice(panelStart));
-			if (s.net && netOk(s)) svg += mesh(xs[i][0] + 2, yTop + 2, xs[i][1] - 4, (isFort(s) ? topHeight : ch) - 4);
 			svg += '</g>';
 		});
 		if (botOn() >= 2) { var band = Math.min(f, 4), bottomColor = botOn() === 4 ? '#b8bdc2' : botOn() === 3 ? '#b79348' : WOOD; svg += '<rect data-role="threshold" data-bottom-type="' + botOn() + '" x="0" y="' + (h - band) + '" width="' + w + '" height="' + band + '" fill="' + bottomColor + '" stroke="' + LINE + '" stroke-width=".6"/>'; }

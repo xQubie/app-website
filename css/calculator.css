@@ -1089,8 +1089,23 @@ select:focus-visible { text-decoration:underline; }
   body .material-row label.outlined-field>select{padding-left:12px}
 }
 
-.discount-help {
-  margin:-8px 1px 16px;
+.price-mode {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-bottom:10px;
+}
+.price-mode .checkbox-field {gap:8px}
+#order label.outlined-field:focus-within>:is(input,textarea) {
+  border:0;
+  outline:none;
+  padding:10px 16px;
+}
+#order label.outlined-field:focus-within>.field-label {color:var(--ink)}
+#order label.outlined-field:focus-within {color:var(--ink)}
+@media(max-width:360px){
+  .price-mode .checkbox-field{gap:5px}
+  .price-mode .checkbox-field label{font-size:13px}
 }
 
 dialog {
@@ -1156,7 +1171,7 @@ dialog::backdrop {
   min-height:48px;
 }
 
-.checkbox-field input[type=checkbox] {
+.checkbox-field input:is([type=checkbox],[type=radio]) {
   appearance:none;
   -webkit-appearance:none;
   flex:none;
@@ -1174,7 +1189,7 @@ dialog::backdrop {
   cursor:pointer;
 }
 
-.checkbox-field input[type=checkbox]::before {
+.checkbox-field input:is([type=checkbox],[type=radio])::before {
   content:"";
   width:17px;
   height:17px;
@@ -1186,19 +1201,19 @@ dialog::backdrop {
   transition:transform .2s cubic-bezier(.2,.8,.3,1.15),opacity .14s;
 }
 
-.checkbox-field input[type=checkbox]:checked::before {
+.checkbox-field input:is([type=checkbox],[type=radio]):checked::before {
   transform:scale(1);
   opacity:1;
 }
 
-.checkbox-field input[type=checkbox]:disabled {
+.checkbox-field input:is([type=checkbox],[type=radio]):disabled {
   opacity:.5;
   cursor:default;
 }
 
 @media(forced-colors:active){
-  .checkbox-field input[type=checkbox]{appearance:auto}
-  .checkbox-field input[type=checkbox]::before{content:none}
+  .checkbox-field input:is([type=checkbox],[type=radio]){appearance:auto}
+  .checkbox-field input:is([type=checkbox],[type=radio])::before{content:none}
 }
 
 .checkbox-field label {

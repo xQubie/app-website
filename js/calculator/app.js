@@ -544,29 +544,52 @@ function updateCount() {
   by("count").textContent = order.items.reduce((total,item) => total+item.config.quant,0);
   by("count").hidden = !order.items.length;
 }
-by("discount").addEventListener("focus", ({target}) => {
-  target.dataset.previous = target.value;
-  if (target.value === "0") target.select();
+// Stored orders use positive percentages for discounts and negative ones for markups.
+const rate = by("discount");
+const markup = by("mode-markup");
+const discountMode = by("mode-discount");
+let displayedOrder;
+function showRate() {
+  by("rate-label").textContent = markup.checked ? "Наценка, %" : "Скидка, %";
+  rate.value = String(Math.abs(order.discount || 0)).replace(".", ",");
+  rate.dataset.previous = rate.value;
+}
+function applyRate() {
+  const value = Number(rate.value.replace(",", ".")) || 0;
+  const percent = Math.min(markup.checked ? 9999.9 : 100, Math.round(value * 10) / 10);
+  order.discount = markup.checked ? -percent : percent;
+  renderTotals();
+  persist();
+}
+for (const mode of [markup, discountMode]) {
+  mode.addEventListener("change", () => {
+    applyRate();
+    showRate();
+  });
+}
+rate.addEventListener("focus", () => {
+  if (rate.value === "0") rate.value = "";
+  rate.dataset.previous = rate.value;
 });
+rate.addEventListener("input", () => {
+  if (!/^\d*(?:[.,]\d*)?$/.test(rate.value)) {
+    rate.value = rate.dataset.previous;
+    return;
+  }
+  rate.dataset.previous = rate.value;
+  applyRate();
+});
+rate.addEventListener("blur", showRate);
 const details = ["customer","contact","address","notes","delivery","discount"];
 for (const id of details) {
+  if (id === "discount") continue;
   by(id).addEventListener("input", ({target}) => {
-    if (id === "discount") {
-      const raw = target.value.trim().replace(/[−–—]/g, "-").replace(",", ".");
-      if (!/^-?\d*(?:\.\d*)?$/.test(raw)) {
-        target.value = target.dataset.previous ?? String(order.discount);
-        return;
-      }
-      target.dataset.previous = target.value;
-      const value = Math.min(100, Math.max(-9999.9, Number(raw) || 0));
-      order.discount = Math.sign(value) * Math.round(Math.abs(value) * 10) / 10;
-    } else if (target.type === "number") {
-      const value = Math.min(Number(target.max), Math.max(Number(target.min), target.valueAsNumber || 0));
-      order[id] = value;
+    if (target.type === "number") {
+      order[id] = Math.min(Number(target.max), Math.max(Number(target.min), target.valueAsNumber || 0));
     } else order[id] = id === "contact" ? formatPhone(target.value, 120) : target.value;
     renderTotals(); persist();
   });
-  if (id === "discount" || by(id).type === "number") by(id).addEventListener("change", () => { by(id).value = order[id]; });
+  if (by(id).type === "number") by(id).addEventListener("change", () => { by(id).value = order[id]; });
 }
 for (const event of ["change","blur"]) by("contact").addEventListener(event, () => {
   order.contact = formatPhone(by("contact").value, 120);
@@ -613,7 +636,13 @@ function refreshOrderPriceNote() {
 
 function renderOrder() {
   const prices = windowPrices(order);
-  details.forEach(id => { by(id).value = order[id]; });
+  details.forEach(id => { if (id !== "discount") by(id).value = order[id]; });
+  if (displayedOrder !== order || order.discount) {
+    displayedOrder = order;
+    discountMode.checked = order.discount > 0;
+    markup.checked = !discountMode.checked;
+  }
+  showRate();
   by("proposal-suffix").value = order.proposal.suffix;
   by("proposal-suffix").setCustomValidity("");
   renderProposalIdentity();

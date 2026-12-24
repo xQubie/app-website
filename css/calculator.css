@@ -1755,7 +1755,37 @@ body.calculator-page,.price-gate{background:var(--base);font-family:var(--font);
 .calculator-header .icon-btn,.item-actions button,.archive-actions button,.outline,.dialog-heading button,.empty button,.dimension-picker button {
   background:var(--base);box-shadow:var(--key);border:0;border-radius:30px;color:var(--ink);
 }
-.visual-panel{overflow:visible;border-radius:0}
+.visual-panel{
+  position:relative;
+  z-index:1;
+  overflow:visible;
+  border-radius:22px;
+  background:var(--base);
+  box-shadow:-4px -5px 10px var(--high),5px 6px 11px var(--low);
+}
+#main-content:has(#calc:not([hidden])){
+  padding-block:10px;
+  margin-block:-10px;
+}
+@media(max-width:599px), (max-width:760px) and (orientation:portrait){
+  .visual-panel::after{
+    content:"";
+    position:absolute;
+    top:calc(100% + 11px);
+    inset-inline:0;
+    height:1px;
+    background:var(--separator);
+    box-shadow:0 1px 0 var(--high);
+    pointer-events:none;
+  }
+  #parameter-scroll{
+    padding-top:15px;
+    scroll-padding-top:18px;
+    -webkit-mask-image:linear-gradient(transparent,#000 14px);
+    mask-image:linear-gradient(transparent,#000 14px);
+  }
+  :root[data-keyboard] .visual-panel::after{top:calc(100% + 7px)}
+}
 .entry,.archive-entry,.estimate,.proposal-settings,dialog,.empty {
   background:var(--base);box-shadow:var(--shadow);border:none;border-radius:22px;
 }

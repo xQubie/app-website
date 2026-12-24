@@ -21,7 +21,7 @@
   let focusOutAt = -Infinity;
 
   function editable(element) {
-    return element instanceof HTMLElement && element.matches('textarea:not(:disabled):not([readonly]),select:not(:disabled),input:not(:disabled):not([readonly]):not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="range"]):not([type="color"]):not([type="file"])');
+    return element instanceof HTMLElement && element.matches('textarea:not(:disabled):not([readonly]),input:not(:disabled):not([readonly]):not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="range"]):not([type="color"]):not([type="file"])');
   }
 
   function revealFocusedField() {

@@ -1828,7 +1828,7 @@ body.calculator-page,.price-gate{background:var(--base);font-family:var(--font);
   background:var(--base);box-shadow:var(--key);border:0;border-radius:30px;color:var(--ink);
 }
 .visual-panel{overflow:visible;border-radius:0}
-.visual-summary,.entry,.archive-entry,.estimate,.proposal-settings,dialog,.empty {
+.entry,.archive-entry,.estimate,.proposal-settings,dialog,.empty {
   background:var(--base);box-shadow:var(--shadow);border:none;border-radius:22px;
 }
 .visual-summary{margin-top:6px;padding:6px 15px}
@@ -1947,3 +1947,16 @@ body label.outlined-field>select {
   body label.quantity>.field-label{letter-spacing:-.4px;width:100%;overflow:visible}
 }
 @media(max-width:360px){#wood-list button{font-size:14px;padding-inline:10px}}
+
+.calculator-header .price-chip {
+  min-height:22px;line-height:1.35;font-size:clamp(11px,3.1vw,13px);
+  padding:2px 0;color:var(--muted);white-space:normal;
+}
+.calculator-header .price-chip::before{display:none}
+.visual-summary{
+  justify-content:center;flex-direction:column-reverse;gap:0;
+  background:none;border:0;box-shadow:none;min-height:0;margin:0;padding:6px 0;
+}
+.visual-price,.visual-metadata{text-align:center}
+.visual-metadata:has(.calculation-info:empty){display:none}
+.visual-metadata .calculation-info{color:var(--no)}

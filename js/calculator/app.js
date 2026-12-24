@@ -263,13 +263,13 @@ by("proposal-number-form").addEventListener("submit", event => {
 
 function priceStatus() {
   const snapshot = PriceData.current;
-  const checked = snapshot.checkedAt ? new Date(snapshot.checkedAt).toLocaleString("ru-RU", {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}) : null;
+  const checked = snapshot.checkedAt ? new Date(snapshot.checkedAt).toLocaleString("ru-RU", {day:"numeric",month:"2-digit",hour:"2-digit",minute:"2-digit"}) : null;
   const gate = window.PriceGate.state;
   const state = priceBusy ? "проверяем…" : formulaWarning ? "обновите приложение" : priceFailed
     ? gate.reason === "schema" ? "данные сервера отличаются" : "цены не обновлены" : checked || "встроенный прайс";
   by("price-status").textContent = "Актуальность цен";
   by("price-banner").dataset.failed = String(priceFailed);
-  by("price-banner").textContent = "Актуальность цен · " + state;
+  by("price-banner").textContent = (checked && !priceFailed && !priceBusy ? "Цены на " : "") + state;
   by("price-time").textContent = priceFailed
     ? gate.text + (checked ? " Последняя успешная проверка: " + checked + ". Для нового расчёта нужен интернет." : " Для нового расчёта нужен интернет.")
     : checked ? "Последняя успешная проверка " + checked + ". Стоимость каждого изделия подтверждается сервером сайта."

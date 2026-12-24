@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="img/calculator-fa83f9013005-180.png">
 <link rel="manifest" href="manifest.webmanifest?v=icon-fa83f9013005">
 <link rel="stylesheet" href="css/app.css?v=46">
-<link rel="stylesheet" href="css/calculator.css?v=green3">
+<link rel="stylesheet" href="css/calculator.css?v=green4">
 <script src="site-config.js"></script>
 <script src="js/theme.js?v=green2"></script>
 <script id="telegram-sdk" src="https://telegram.org/js/telegram-web-app.js" async></script>
@@ -35,7 +35,7 @@
 <div class="app-shell" inert aria-busy="true">
 <div class="app-top">
 <header class="appbar calculator-header">
-  <div class="brand"><p class="eyebrow">СВ ОКНА</p><h1 id="title" class="brand-title">Калькулятор</h1></div>
+  <div class="brand"><h1 id="title" class="brand-title">Калькулятор</h1><button id="price-banner" class="price-chip" type="button" aria-haspopup="dialog">Актуальность цен</button></div>
   <div class="actions">
     <button id="price-alert" class="icon-btn" type="button" hidden aria-label="Цены не обновлены. Узнать причину" aria-haspopup="dialog" aria-controls="price-error"><span aria-hidden="true">i</span></button>
     <button id="refresh-prices" class="icon-btn" type="button" aria-label="Проверить актуальность цен" title="Проверить цены"><svg aria-hidden="true"><use href="#icon-refresh"/></svg></button>
@@ -54,7 +54,6 @@
   </div>
   <div class="visual-summary">
     <div class="visual-metadata">
-      <button id="price-banner" class="price-chip" aria-label="Прайс и обновление цен">Актуальность цен</button>
       <p id="svc-info" class="calculation-info"></p>
     </div>
     <div class="visual-price"><span>За одно окно</span><strong id="svc-one">—</strong></div>
@@ -152,7 +151,7 @@
 <script type="application/x-calculator-script" data-calculator-module src="js/calculator/price-data.js?v=server-v1"></script>
 <script type="application/x-calculator-script" data-calculator-module src="js/calculator/colors.js"></script>
 <script type="application/x-calculator-script" data-calculator-module src="js/calculator/engine.js?v=server-v1"></script>
-<script type="application/x-calculator-script" data-calculator-module src="js/calculator/server-pricing.js?v=1"></script>
+<script type="application/x-calculator-script" data-calculator-module src="js/calculator/server-pricing.js?v=green4"></script>
 <script type="application/x-calculator-script" data-calculator-module src="js/calculator/ui.js?v=green2"></script>
 <script type="application/x-calculator-script" data-calculator-module src="js/calculator/dimension-inputs.js"></script>
 <script type="application/x-calculator-script" data-calculator-module src="js/calculator/brand-assets.js"></script>
@@ -163,8 +162,8 @@
 <script type="application/x-calculator-script" data-calculator-module src="js/calculator/export-png.js?v=4"></script>
 <script type="application/x-calculator-script" data-calculator-module src="js/calculator/price-gate.js?v=green2"></script>
 <script type="application/x-calculator-script" data-calculator-module src="js/calculator/browser-adapter.js?v=5"></script>
-<script type="application/x-calculator-script" data-calculator-module src="js/calculator/app.js?v=green2"></script>
-<script type="application/x-calculator-script" data-calculator-module src="js/calculator/offline-shell.js?v=green3"></script>
+<script type="application/x-calculator-script" data-calculator-module src="js/calculator/app.js?v=green4"></script>
+<script type="application/x-calculator-script" data-calculator-module src="js/calculator/offline-shell.js?v=green4"></script>
 <script src="js/calculator/bootstrap.js"></script>
 </body>
 </html>

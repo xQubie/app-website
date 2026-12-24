@@ -488,8 +488,19 @@ input[type=number] {
   color:var(--muted);
 }
 
-.svc__sashbox>label:first-of-type {
+.sash-dimensions {
   grid-column:1/-1;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(96px,29%,124px);
+  gap:11px;
+  align-items:end;
+}
+
+@media(max-width:380px){
+  body .sash-dimensions label.outlined-field>select{
+    font-size:14px;
+    padding-left:12px;
+  }
 }
 
 #svc-mnt {
@@ -1837,3 +1848,18 @@ body label.outlined-field>select {
 .calculator-header .price-chip::before{display:none}
 .calculation-info:empty{display:none}
 .calculation-info{color:var(--no);text-align:center}
+
+body .sash-dimensions label.outlined-field>.field-label{
+  width:100%;
+  max-width:none;
+  overflow:visible;
+  white-space:nowrap;
+}
+@media(max-width:350px){
+  .sash-dimensions{grid-template-columns:minmax(0,1fr) 84px;gap:8px}
+  body .sash-dimensions label.outlined-field>select{
+    font-size:13px;
+    padding-inline:10px 28px;
+    background-position:right 16px center,right 10px center;
+  }
+}

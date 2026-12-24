@@ -136,7 +136,8 @@
 			var s1 = document.createElement('select');
 			opt(s1, SASH_TYPES.map(function (t, k) { return [k, t]; }).filter(function (row) { var type = row[0]; if (type === s.type || type < 4) return true; if (type === 7) return state.sashes.length > 1; if (type === 4 || type === 5) return fortOk(i); return typeOk(i, type); }), s.type);
 			s1.addEventListener('change', function () { var previous = s.type; s.type = +s1.value; if (s.type === 3) s.left = true; if (!hasH(s) || (previous > 7) !== (s.type > 7) || isFort(s) !== (previous === 4 || previous === 5)) delete s.h; stulpFix(i); portalFix(); renderSashes(); update(); });
-			l1.appendChild(s1); d.appendChild(l1);
+			var row = document.createElement('div'); row.className = 'sash-dimensions';
+			l1.appendChild(s1); row.appendChild(l1); d.appendChild(row);
 			if (s.type === 1 || s.type === 2 || s.type === 6 || s.type > 6 || isFort(s)) {
 				var l2 = document.createElement('label'); l2.textContent = s.type === 6 ? 'Направление сдвига' : 'Петли';
 				var s2 = document.createElement('select');
@@ -162,7 +163,7 @@
 				state.sw = lastR.sashWidths.slice(); state.sw[i] = Math.max(200, Math.round(v)); state.swKey = '';
 				update(); w3.value = lastR.sashWidths[i];
 			});
-			l3.appendChild(w3); d.appendChild(l3);
+			l3.appendChild(w3); row.appendChild(l3);
 			if (hasH(s)) {
 				var heightLabel = document.createElement('label'); heightLabel.textContent = isFort(s) ? 'Высота форточки, мм' : 'Высота верха, мм';
 				var heightField = document.createElement('input'); heightField.type = 'number'; heightField.id = 'svc-fh' + i;

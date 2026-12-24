@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Калькулятор">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111a24">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#dce4e7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#eae8e4">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#eae8e4">
 <title>СВ Окна · Калькулятор</title>
 <link rel="icon" type="image/png" href="img/calculator-fa83f9013005-256.png">
 <link rel="apple-touch-icon" sizes="180x180" href="img/calculator-fa83f9013005-180.png">
 <link rel="manifest" href="manifest.webmanifest?v=icon-fa83f9013005">
 <link rel="stylesheet" href="css/app.css?v=46">
-<link rel="stylesheet" href="css/calculator.css?v=11">
+<link rel="stylesheet" href="css/calculator.css?v=green1">
 <script src="site-config.js"></script>
-<script src="js/theme.js?v=45"></script>
+<script src="js/theme.js?v=green1"></script>
 <script id="telegram-sdk" src="https://telegram.org/js/telegram-web-app.js" async></script>
 </head>
 <body class="calculator-page">
@@ -97,7 +97,7 @@
 <div class="section-heading"><h2>Изделия</h2><button data-go="calc" class="text-button">Добавить окно</button></div><div id="items" class="items-list"></div>
 <p id="order-price-note" class="status-note" hidden></p><button id="reprice" class="outline full" hidden>Пересчитать по актуальным ценам</button>
 <details class="configuration customer-details"><summary>Заказчик и доставка<span class="chevron" aria-hidden="true"></span></summary><div class="details-content"><label>Имя или компания<input id="customer" type="text" autocomplete="name" maxlength="120"></label><label>Телефон<input id="contact" type="tel" autocomplete="tel" maxlength="120" placeholder="+7 (___) ___-__-__"></label><label>Адрес доставки<input id="address" type="text" autocomplete="street-address" maxlength="200"></label><label>Комментарий<textarea id="notes" rows="3" maxlength="1000"></textarea></label></div></details>
-<section class="estimate"><h2>Смета</h2><div class="svc__row cost-fields"><label>Доставка, ₽<input id="delivery" type="number" inputmode="numeric" min="0" max="99999999" value="0"></label><div class="discount-combo"><label>Скидка на окна, %<input id="discount" type="number" inputmode="decimal" min="-9999.9" max="100" step="0.1" value="0" aria-describedby="discount-help"></label><button id="discount-sign" type="button" class="discount-sign" aria-label="Сменить знак скидки">±</button></div></div><p id="discount-help" class="field-help discount-help">Минус — наценка. Кнопка ± меняет знак.</p><div id="summary"></div><div class="grand"><span>Итого</span><strong id="grand">0 ₽</strong></div><button id="save" class="primary full">Сохранить заказ</button><div class="export-actions"><button id="png" class="outline full"><svg><use href="#icon-image"/></svg>Сохранить PNG</button></div></section>
+<section class="estimate"><h2>Смета</h2><div class="svc__row cost-fields"><label>Доставка, ₽<input id="delivery" type="number" inputmode="numeric" min="0" max="99999999" value="0"></label><label>Скидка на окна, %<input id="discount" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="0" aria-describedby="discount-help"></label></div><p id="discount-help" class="field-help discount-help">Для наценки введите минус перед числом.</p><div id="summary"></div><div class="grand"><span>Итого</span><strong id="grand">0 ₽</strong></div><button id="save" class="primary full">Сохранить заказ</button><div class="export-actions"><button id="png" class="outline full"><svg><use href="#icon-image"/></svg>Сохранить PNG</button></div></section>
 </section>
 <section id="history" class="page" hidden aria-label="История"><div class="section-heading"><h2>Сохранённые заказы</h2><button id="new-order" class="text-button">Новый</button></div><div id="archive"></div></section>
 </main>
@@ -142,7 +142,7 @@
 <script type="application/x-calculator-script" data-calculator-module src="js/calculator/colors.js"></script>
 <script type="application/x-calculator-script" data-calculator-module src="js/calculator/engine.js?v=server-v1"></script>
 <script type="application/x-calculator-script" data-calculator-module src="js/calculator/server-pricing.js?v=1"></script>
-<script type="application/x-calculator-script" data-calculator-module src="js/calculator/ui.js?v=server-v1"></script>
+<script type="application/x-calculator-script" data-calculator-module src="js/calculator/ui.js?v=green1"></script>
 <script type="application/x-calculator-script" data-calculator-module src="js/calculator/dimension-inputs.js"></script>
 <script type="application/x-calculator-script" data-calculator-module src="js/calculator/brand-assets.js"></script>
 <script type="application/x-calculator-script" data-calculator-module src="js/calculator/messenger-assets.js"></script>
@@ -152,8 +152,8 @@
 <script type="application/x-calculator-script" data-calculator-module src="js/calculator/export-png.js?v=4"></script>
 <script type="application/x-calculator-script" data-calculator-module src="js/calculator/price-gate.js?v=11"></script>
 <script type="application/x-calculator-script" data-calculator-module src="js/calculator/browser-adapter.js?v=5"></script>
-<script type="application/x-calculator-script" data-calculator-module src="js/calculator/app.js?v=server-v1"></script>
-<script type="application/x-calculator-script" data-calculator-module src="js/calculator/offline-shell.js?v=server-v1"></script>
+<script type="application/x-calculator-script" data-calculator-module src="js/calculator/app.js?v=green1"></script>
+<script type="application/x-calculator-script" data-calculator-module src="js/calculator/offline-shell.js?v=green1"></script>
 <script src="js/calculator/bootstrap.js"></script>
 </body>
 </html>

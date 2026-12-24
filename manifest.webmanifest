@@ -6,8 +6,8 @@
   "orientation": "portrait",
   "start_url": "./",
   "scope": "./",
-  "background_color": "#dce4e7",
-  "theme_color": "#dce4e7",
+  "background_color": "#eae8e4",
+  "theme_color": "#eae8e4",
   "icons": [
     {
       "src": "img/calculator-fa83f9013005-192.png",

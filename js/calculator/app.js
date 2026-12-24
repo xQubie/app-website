@@ -268,6 +268,7 @@ function priceStatus() {
   const state = priceBusy ? "проверяем…" : formulaWarning ? "обновите приложение" : priceFailed
     ? gate.reason === "schema" ? "данные сервера отличаются" : "цены не обновлены" : checked || "встроенный прайс";
   by("price-status").textContent = "Актуальность цен";
+  by("price-banner").dataset.failed = String(priceFailed);
   by("price-banner").textContent = "Актуальность цен · " + state;
   by("price-time").textContent = priceFailed
     ? gate.text + (checked ? " Последняя успешная проверка: " + checked + ". Для нового расчёта нужен интернет." : " Для нового расчёта нужен интернет.")
@@ -544,28 +545,36 @@ function updateCount() {
   by("count").textContent = order.items.reduce((total,item) => total+item.config.quant,0);
   by("count").hidden = !order.items.length;
 }
+by("discount").addEventListener("focus", ({target}) => {
+  target.dataset.previous = target.value;
+  if (target.value === "0") target.select();
+});
 const details = ["customer","contact","address","notes","delivery","discount"];
 for (const id of details) {
   by(id).addEventListener("input", ({target}) => {
-    if (target.type === "number") {
+    if (id === "discount") {
+      const raw = target.value.trim().replace(/[−–—]/g, "-").replace(",", ".");
+      if (!/^-?\d*(?:\.\d*)?$/.test(raw)) {
+        target.value = target.dataset.previous ?? String(order.discount);
+        return;
+      }
+      target.dataset.previous = target.value;
+      const value = Math.min(100, Math.max(-9999.9, Number(raw) || 0));
+      order.discount = Math.sign(value) * Math.round(Math.abs(value) * 10) / 10;
+    } else if (target.type === "number") {
       const value = Math.min(Number(target.max), Math.max(Number(target.min), target.valueAsNumber || 0));
-      order[id] = id === "discount" ? Math.sign(value) * Math.round(Math.abs(value) * 10) / 10 : value;
+      order[id] = value;
     } else order[id] = id === "contact" ? formatPhone(target.value, 120) : target.value;
     renderTotals(); persist();
   });
-  if (by(id).type === "number") by(id).addEventListener("change", () => { by(id).value = order[id]; });
+  if (id === "discount" || by(id).type === "number") by(id).addEventListener("change", () => { by(id).value = order[id]; });
 }
 for (const event of ["change","blur"]) by("contact").addEventListener(event, () => {
   order.contact = formatPhone(by("contact").value, 120);
   by("contact").value = order.contact;
   enhanceFields(); persist();
 });
-by("discount-sign").addEventListener("click", () => {
-  const control = by("discount");
-  control.value = -order.discount;
-  control.dispatchEvent(new Event("input", {bubbles:true}));
-  control.dispatchEvent(new Event("change", {bubbles:true}));
-});
+
 
 function windowPrices(source) {
   const markupTenths = Math.max(0, -Math.round((Number(source.discount) || 0) * 10));

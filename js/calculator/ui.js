@@ -60,7 +60,11 @@
 		return s + (x.length ? ' (' + x.join(', ') + ')' : '');
 	}
 	function setPressed(group, v) {
-		[].forEach.call(group.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.dataset.v === String(v) ? 'true' : 'false'); });
+		var buttons = Array.from(group.querySelectorAll('button'));
+		var selected = buttons.findIndex(function (button) { return button.dataset.v === String(v); });
+		group.style.setProperty('--slots', buttons.length);
+		group.style.setProperty('--slot', selected);
+		buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === String(v) ? 'true' : 'false'); });
 	}
 	function defaultSashes(n, old) {
 		var res = [];

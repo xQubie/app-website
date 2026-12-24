@@ -2,22 +2,22 @@
 
 // Keep BUILD equal to offline-shell.js. The release helper hashes the full shell.
 // Only this independent calculator's public files enter Cache Storage.
-const BUILD = "standalone-v2-720729e890aed841";
+const BUILD = "standalone-v2-2491e9204392eb3e";
 const BASE = new URL("./", self.location.href);
 const CACHE_PREFIX = "svokna-calculator-standalone-public-shell:" + encodeURIComponent(BASE.pathname) + ":";
 const CACHE_NAME = CACHE_PREFIX + BUILD;
 const SHELL_URL = new URL("index.html", BASE).href;
 const ASSETS = [
-  "css/app.css?v=46", "css/calculator.css?v=green7", "css/geologica.ttf", "site-config.js", "js/theme.js?v=green2",
+  "css/app.css?v=46", "css/calculator.css?v=green11", "css/geologica.ttf", "site-config.js", "js/theme.js?v=green2",
   "js/calculator/prices.js?v=14", "js/calculator/price-data.js?v=server-v1",
   "js/calculator/colors.js", "js/calculator/engine.js?v=server-v1", "js/calculator/server-pricing.js?v=green5", "js/calculator/ui.js?v=green6",
-  "js/calculator/dimension-inputs.js", "js/calculator/brand-assets.js",
+  "js/calculator/dimension-inputs.js?v=green11", "js/calculator/brand-assets.js",
   "js/calculator/messenger-assets.js", "js/calculator/proposal-drawing.js?v=10",
   "js/calculator/messenger-png-assets.js?v=3", "js/calculator/proposal-canvas.js?v=10",
-  "js/calculator/export-png.js?v=4", "js/calculator/price-gate.js?v=green2",
+  "js/calculator/export-png.js?v=4", "js/calculator/price-gate.js?v=green11",
   "js/calculator/browser-adapter.js?v=5", "js/calculator/storage-transfer.js",
-  "js/calculator/transfer-receiver.js", "js/calculator/bootstrap.js", "js/calculator/app.js?v=green4",
-  "js/calculator/offline-shell.js?v=green10", "img/bg_windows.jpg", "img/calculator-eb7617da3f06-256.png",
+  "js/calculator/transfer-receiver.js", "js/calculator/bootstrap.js", "js/calculator/app.js?v=green11",
+  "js/calculator/offline-shell.js?v=green11", "img/bg_windows.jpg", "img/calculator-eb7617da3f06-256.png",
   "img/calculator-eb7617da3f06-180.png", "img/calculator-eb7617da3f06-192.png", "img/calculator-eb7617da3f06-512.png", "manifest.webmanifest?v=icon-eb7617da3f06"
 ].map(path => new URL(path, BASE).href);
 const PUBLIC_URLS = new Set(ASSETS);

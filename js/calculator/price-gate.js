@@ -57,7 +57,7 @@
   }
   function begin(message) {
     clearTimeout(timer);
-    for (const dialog of document.querySelectorAll("#settings[open],#wood-list[open],#dimension-picker[open]")) dialog.close();
+    for (const dialog of document.querySelectorAll("#settings[open]")) dialog.close();
     if (app.contains(document.activeElement)) document.activeElement.blur();
     state = {...state,phase:"checking",requestId:message.requestId};
     render();

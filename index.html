@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="img/calculator-eb7617da3f06-180.png">
 <link rel="manifest" href="manifest.webmanifest?v=icon-eb7617da3f06">
 <link rel="stylesheet" href="css/app.css?v=46">
-<link rel="stylesheet" href="css/calculator.css?v=green7">
+<link rel="stylesheet" href="css/calculator.css?v=green11">
 <script src="site-config.js"></script>
 <script src="js/theme.js?v=green2"></script>
 <script id="telegram-sdk" src="https://telegram.org/js/telegram-web-app.js" async></script>
@@ -57,13 +57,9 @@
 <div id="parameter-scroll" class="parameter-scroll" tabindex="-1">
 
 <form id="calc-form" class="svc__form">
-<fieldset class="basic-fields"><legend class="visually-hidden">Размеры окна</legend><div class="svc__row dimension-fields"><div class="dimension-combo"><label><span class="field-label">Высота, мм</span><input id="svc-h" type="number" inputmode="numeric" min="400" max="4200" step="1" value="1000" required></label><button type="button" class="dimension-toggle" data-dimension="svc-h" aria-label="Выбрать высоту из списка" aria-haspopup="dialog" aria-controls="dimension-picker" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button></div><div class="dimension-combo"><label><span class="field-label">Ширина, мм</span><input id="svc-w" type="number" inputmode="numeric" min="400" max="4200" step="1" value="1000" required></label><button type="button" class="dimension-toggle" data-dimension="svc-w" aria-label="Выбрать ширину из списка" aria-haspopup="dialog" aria-controls="dimension-picker" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button></div></div></fieldset>
+<fieldset class="basic-fields"><legend class="visually-hidden">Размеры окна</legend><div class="svc__row dimension-fields"><div class="dimension-combo"><label><span class="field-label">Высота, мм</span><input id="svc-h" type="number" inputmode="numeric" min="400" max="4200" step="1" value="1000" required></label><span class="dimension-toggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg><select data-dimension="svc-h" aria-label="Выбрать высоту из списка"></select></span></div><div class="dimension-combo"><label><span class="field-label">Ширина, мм</span><input id="svc-w" type="number" inputmode="numeric" min="400" max="4200" step="1" value="1000" required></label><span class="dimension-toggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg><select data-dimension="svc-w" aria-label="Выбрать ширину из списка"></select></span></div></div></fieldset>
 <fieldset class="profile-fields"><legend>Профиль</legend><div id="svc-type" class="svc__seg" role="group" aria-label="Профиль окна"><button type="button" data-v="78">ЕВРО 78×78</button><button type="button" data-v="70">ОСВ 60×70</button></div></fieldset>
-<div class="material-row"><div class="wood-field">
-  <span id="wood-label">Порода дерева</span>
-  <select id="svc-material" hidden aria-labelledby="wood-label"></select>
-  <button id="wood-toggle" type="button" aria-labelledby="wood-label wood-toggle" aria-haspopup="dialog" aria-controls="wood-list" aria-expanded="false"></button>
-</div><label class="quantity">Количество<input id="svc-q" type="number" inputmode="numeric" min="1" max="99" step="1" value="1" required></label></div>
+<div class="material-row"><label>Порода дерева<select id="svc-material"></select></label><label class="quantity">Количество<input id="svc-q" type="number" inputmode="numeric" min="1" max="99" step="1" value="1" required></label></div>
 <div class="configuration-sections"><div class="details-content">
 <fieldset><legend>Створки</legend><div id="svc-cfg" class="svc__seg" role="group" aria-label="Количество створок"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div><div id="svc-sashes"></div><div id="svc-doorbox" class="svc__row" hidden><label>Верх двери<select id="svc-du"></select></label><label>Низ двери<select id="svc-dd"></select></label></div></fieldset>
 <fieldset><legend>Стеклопакет</legend><label id="svc-beadbox">Форма штапика<select id="svc-bead"></select></label><label>Формула<select id="svc-glass"></select></label><div class="svc__row"><label>Стекло снаружи<select id="svc-gout"></select></label><label>Стекло внутри<select id="svc-gin"></select></label></div></fieldset>
@@ -110,7 +106,6 @@
     <button id="proposal-number-ok" type="submit" class="primary full">ОК</button>
   </form>
 </dialog>
-<dialog id="wood-list" aria-labelledby="wood-label"></dialog>
 <dialog id="price-error" aria-labelledby="price-error-title" aria-describedby="price-alert-reason">
   <h2 id="price-error-title">Цены не обновлены</h2>
   <p id="price-alert-reason"></p>
@@ -130,11 +125,6 @@
 <div class="checkbox-field"><input id="show-logo" type="checkbox" checked><label for="show-logo">Показывать логотип в КП</label></div>
 <p class="field-help">Реквизиты компании и логотип используются при сохранении сметы в PNG.</p>
 </section><section class="price-settings"><h3 id="price-status">Актуальность цен</h3><p id="price-time">Для проверки актуальности цен нужен интернет.</p><button id="check-prices" class="primary full">Проверить цены</button></section></dialog>
-<dialog id="dimension-picker" class="dimension-picker" aria-labelledby="dimension-picker-title" aria-describedby="dimension-picker-note">
-  <div class="dimension-picker-heading"><h2 id="dimension-picker-title">Размер окна, мм</h2><button id="dimension-picker-close" class="icon-button" type="button" aria-label="Закрыть список размеров"><svg aria-hidden="true"><use href="#icon-close"/></svg></button></div>
-  <p id="dimension-picker-note" class="field-help">Значения с шагом 50 мм. Любой другой размер можно ввести в поле.</p>
-  <div id="dimension-options" class="dimension-options" role="listbox" tabindex="0" aria-labelledby="dimension-picker-title"></div>
-</dialog>
 <div id="notice" role="status" hidden></div>
 <div id="price-gate" class="price-gate" role="status" aria-live="polite"><div class="price-gate-card">
   <svg class="price-gate-icon" aria-hidden="true"><use href="#icon-refresh"/></svg>
@@ -148,17 +138,17 @@
 <script type="application/x-calculator-script" data-calculator-module src="js/calculator/engine.js?v=server-v1"></script>
 <script type="application/x-calculator-script" data-calculator-module src="js/calculator/server-pricing.js?v=green5"></script>
 <script type="application/x-calculator-script" data-calculator-module src="js/calculator/ui.js?v=green6"></script>
-<script type="application/x-calculator-script" data-calculator-module src="js/calculator/dimension-inputs.js"></script>
+<script type="application/x-calculator-script" data-calculator-module src="js/calculator/dimension-inputs.js?v=green11"></script>
 <script type="application/x-calculator-script" data-calculator-module src="js/calculator/brand-assets.js"></script>
 <script type="application/x-calculator-script" data-calculator-module src="js/calculator/messenger-assets.js"></script>
 <script type="application/x-calculator-script" data-calculator-module src="js/calculator/proposal-drawing.js?v=10"></script>
 <script type="application/x-calculator-script" data-calculator-module src="js/calculator/messenger-png-assets.js?v=3"></script>
 <script type="application/x-calculator-script" data-calculator-module src="js/calculator/proposal-canvas.js?v=10"></script>
 <script type="application/x-calculator-script" data-calculator-module src="js/calculator/export-png.js?v=4"></script>
-<script type="application/x-calculator-script" data-calculator-module src="js/calculator/price-gate.js?v=green2"></script>
+<script type="application/x-calculator-script" data-calculator-module src="js/calculator/price-gate.js?v=green11"></script>
 <script type="application/x-calculator-script" data-calculator-module src="js/calculator/browser-adapter.js?v=5"></script>
-<script type="application/x-calculator-script" data-calculator-module src="js/calculator/app.js?v=green4"></script>
-<script type="application/x-calculator-script" data-calculator-module src="js/calculator/offline-shell.js?v=green10"></script>
+<script type="application/x-calculator-script" data-calculator-module src="js/calculator/app.js?v=green11"></script>
+<script type="application/x-calculator-script" data-calculator-module src="js/calculator/offline-shell.js?v=green11"></script>
 <script src="js/calculator/bootstrap.js"></script>
 </body>
 </html>

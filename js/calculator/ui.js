@@ -66,14 +66,10 @@
 		group.style.setProperty('--slot', selected);
 		buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === String(v) ? 'true' : 'false'); });
 	}
-	function defaultSashes(n, old) {
-		var res = [];
-		for (var i = 0; i < n; i++) {
-			var t = old && old[i] ? old[i].type : (n === 1 ? 0 : (i === n - 1 ? 2 : (i === 0 ? 2 : 0)));
-			res.push({ type: t, left: old && old[i] ? old[i].left : (n > 1 && i === 0), h: old && old[i] ? old[i].h : undefined, net: !!(old && old[i] && old[i].net) });
-		}
-		if (!old && n === 2) { res[0] = { type: 2, left: true }; res[1] = { type: 1, left: false }; }
-		return res;
+	function defaultSashes(n) {
+		return Array.from({ length: n }, function (_, i) {
+			return { type: 0, left: n > 1 && i === 0, net: false };
+		});
 	}
 
 	function stulpFix(i) {
@@ -385,7 +381,7 @@
 		var okSize = W >= 400 && W <= 4200 && H >= 400 && H <= 4200;
 		var maxCfg = okSize ? C.allowedConfigs(state.type, W) : 4;
 		[].forEach.call($('svc-cfg').querySelectorAll('button'), function (b) { b.disabled = +b.dataset.v > maxCfg; });
-		if (state.cfg > maxCfg) { state.cfg = maxCfg; state.sashes = defaultSashes(state.cfg, state.sashes.slice(0, state.cfg)); state.sashes.forEach(function (s, i) { if (PAIR[s.type]) stulpFix(i); }); renderSashes(); }
+		if (state.cfg > maxCfg) { state.cfg = maxCfg; state.sashes = defaultSashes(state.cfg); renderSashes(); }
 		setPressed($('svc-cfg'), state.cfg);
 		var warn = [];
 		if (!(W >= 400 && W <= 4200) || !(H >= 400 && H <= 4200)) {

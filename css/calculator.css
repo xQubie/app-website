@@ -1781,8 +1781,7 @@ body.calculator-page,.price-gate{background:var(--base);font-family:var(--font);
   #parameter-scroll{
     padding-top:15px;
     scroll-padding-top:18px;
-    -webkit-mask-image:linear-gradient(transparent,#000 14px);
-    mask-image:linear-gradient(transparent,#000 14px);
+    --scroll-start:transparent,#000 14px;
   }
   :root[data-keyboard] .visual-panel::after{top:calc(100% + 7px)}
 }
@@ -1826,7 +1825,37 @@ input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:non
 }
 .svc__seg button[aria-pressed=true]{color:#092d1e}
 .svc__seg button[aria-pressed=true]::before{content:none}
-.bottom-nav{padding:0;gap:6px}
+.bottom-nav{
+  position:relative;
+  z-index:1;
+  overflow:visible;
+  padding:5px;
+  gap:4px;
+  border-radius:26px;
+  background:var(--base);
+  box-shadow:-4px -5px 10px var(--high),5px 6px 11px var(--low);
+}
+.bottom-nav::before{
+  content:"";
+  position:absolute;
+  inset-inline:0;
+  top:-10px;
+  height:1px;
+  background:var(--separator);
+  box-shadow:0 1px 0 var(--high);
+  pointer-events:none;
+}
+#parameter-scroll,#main-content:not(:has(#calc:not([hidden]))){
+  --scroll-mask:linear-gradient(var(--scroll-start,#000),#000 calc(100% - 16px),transparent);
+  -webkit-mask-image:var(--scroll-mask);
+  mask-image:var(--scroll-mask);
+  scroll-padding-bottom:22px;
+}
+#main-content>.page:not(#calc){padding-bottom:24px}
+@media(max-width:760px){
+  .bottom-nav{margin-top:3px}
+}
+:root[data-keyboard] .bottom-nav::before{top:-7px}
 .bottom-nav button{border:0;border-radius:30px;font-size:12px;gap:4px}
 .bottom-nav button[aria-current]{box-shadow:var(--in);background:none;color:var(--accent)}
 body button.primary,body #add {
